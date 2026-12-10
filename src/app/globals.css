@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root { --bg: #f7f7fb; --fg: #16161d; --card: #ffffff; --line: #e4e4ee; --muted: #6b6b80; --brand: #4f46e5; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e0e14; --fg: #ececf3; --card: #171720; --line: #2a2a38; --muted: #9a9ab0; --brand: #818cf8; }
+}
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-card: var(--card);
+  --color-line: var(--line); --color-muted: var(--muted); --color-brand: var(--brand);
+  --font-sans: var(--font-geist-sans);
+}
+body { background: var(--bg); color: var(--fg); }
+@utility card { @apply rounded-xl border border-line bg-card p-5; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand text-white hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-line hover:bg-line/40; }
+@utility input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none focus:border-brand; }
+@utility label { @apply mb-1 block text-sm font-medium; }
+@utility chip { @apply rounded-full border border-line px-3 py-1 text-xs; }
