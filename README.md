@@ -2,6 +2,15 @@
 
 AI interview practice: spoken mock interviews with scored reports, and a résumé builder that tailors to a job post and exports Markdown or LaTeX.
 
+> Status: early MVP. Built with Next.js and works with OpenAI, Anthropic Claude, or a free local model (Ollama).
+
+## Features
+
+- **Mock interviews:** paste your résumé and a job description, get a tailored question plan, answer by voice or typing, and receive a scored report with practice drills.
+- **Résumé builder:** tailors your résumé to a job post without inventing facts, then exports Markdown or LaTeX.
+- **Bring your own AI:** OpenAI, Claude, or a fully local model with no key and no cost.
+- **Private by default:** no accounts or database. Your keys stay in your own `.env.local`, which is never committed.
+
 ## Run it
 
 1. Install [Node.js 20+](https://nodejs.org).
@@ -81,7 +90,7 @@ Voice uses the browser's Web Speech API (best in Chrome or Edge). Typing always 
 ## Architecture
 
 - **Web app:** Next.js (App Router) + Tailwind. API routes call the configured AI provider with structured (schema-validated) outputs.
-- **AI:** OpenAI (`openai` SDK, Responses API) Anthropic Claude (`@anthropic-ai/sdk`), or a free local model through Ollama, switchable in `.env.local`. Local output is schema-constrained, validated, and retried once if it doesn't fit.
+- **AI:** OpenAI (`openai` SDK, Responses API), Anthropic Claude (`@anthropic-ai/sdk`), or a free local model through Ollama, switchable in `.env.local`. Local output is schema-constrained, validated, and retried once if it doesn't fit.
 - **Desktop (next):** Tauri shell wrapping the same web UI, adding system-audio capture for practice sessions.
 - **Accounts/billing (next):** auth, saved sessions and history in Postgres, Stripe.
 
@@ -91,3 +100,11 @@ Voice uses the browser's Web Speech API (best in Chrome or Edge). Typing always 
 2. Practice copilot: coding solutions with complexity, system design breakdowns, dual-model side by side.
 3. Saved history, PDF résumé export, PDF/DOCX résumé upload.
 4. Desktop app.
+
+## Contributing
+
+Issues and pull requests are welcome. Please never commit `.env.local` or any API key.
+
+## License
+
+[MIT](LICENSE) © 2026 Mubasher Wajid
